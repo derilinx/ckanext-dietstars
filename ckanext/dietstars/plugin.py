@@ -45,7 +45,7 @@ def get_qa_dict(pkg_dict):
     datastore_present = False
 
     for r in pkg_dict.get('resources', []):
-        format = (r.get('format') or '').lower()
+        format = (r.get('format') or '').strip().lower().lstrip('.')
         if format:
             resource_formats.append(format)
         if r.get('datastore_active'):
